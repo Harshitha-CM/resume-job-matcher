@@ -1,0 +1,14 @@
+Senior Data Engineer
+
+About us:
+• Free snacks and a generous learning budget.
+
+Requirements:
+• 4+ years of experience building data pipelines with Python and SQL
+• Hands-on experience with Apache Spark and Kafka streaming
+• Experience orchestrating workflows with Airflow
+• Knowledge of Databricks and Delta Lake
+• Experience with Terraform and CI/CD on AWS
+• Familiarity with Snowflake or Redshift data warehouses
+• Experience with data quality and validation frameworks
+• Exposure to LLM or RAG applications is a plus

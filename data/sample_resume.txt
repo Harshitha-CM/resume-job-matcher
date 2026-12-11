@@ -1,0 +1,12 @@
+Alex Rivera — Data Engineer
+Summary
+Data engineer with 5+ years of experience building batch and streaming pipelines on AWS and Databricks.
+Experience
+• Built Kafka and Spark Structured Streaming pipelines processing 80M events per day into Delta Lake tables.
+• Designed Airflow DAGs with retries, SLAs and alerting for 120+ daily ETL jobs.
+• Optimized Redshift and Snowflake queries, cutting warehouse cost by 35%.
+• Created a Python data-quality framework with schema validation and automated reconciliation.
+• Provisioned infrastructure with Terraform and deployed services with Docker and GitHub CI/CD.
+• Prototyped a RAG assistant using LangChain, OpenAI embeddings and FAISS over internal documentation.
+Skills
+Python, SQL, Scala, Spark, Kafka, Airflow, dbt, Databricks, Delta Lake, AWS, Terraform, Docker
