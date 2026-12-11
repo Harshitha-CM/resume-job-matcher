@@ -1,8 +1,13 @@
 # 🎯 Resume Analyzer & Job Matcher
 
+[![tests](https://github.com/Harshitha-CM/resume-job-matcher/actions/workflows/tests.yml/badge.svg)](https://github.com/Harshitha-CM/resume-job-matcher/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.12-blue) ![FAISS](https://img.shields.io/badge/retrieval-FAISS-informational) ![XGBoost](https://img.shields.io/badge/ranker-XGBoost-orange)
+
 Paste a resume and a job description. The app **retrieves the resume evidence behind every requirement**, scores the overall fit with a **learned ranker**, and explains the result using **only the retrieved evidence**: no invented experience.
 
 Runs **fully offline by default** (local TF-IDF embeddings + template explanations). Add an API key to switch on OpenAI embeddings and Claude/OpenAI explanations.
+
+![Demo: fit score, grounded explanation and per-requirement evidence](docs/demo.png)
 
 ## How it works
 
@@ -37,7 +42,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt            # add -r requirements-llm.txt for Claude / OpenAI
 streamlit run app.py                       # UI
 python -m matcher.cli data/sample_resume.txt data/sample_jd_data_engineer.txt   # CLI
-pytest                                     # 13 tests
+pytest                                     # 14 tests
 ```
 
 Optional keys (copy `.env.example`): `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`. Docker: `docker build -t matcher . && docker run -p 8501:8501 matcher`.

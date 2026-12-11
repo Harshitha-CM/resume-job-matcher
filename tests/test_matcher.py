@@ -116,3 +116,9 @@ def test_streamlit_app_smoke():
     [b for b in at.button if b.label == "Analyze match"][0].click().run()
     assert not at.exception
     assert any("Fit score" == m.label for m in at.metric)
+
+
+def test_headline_evidence_is_a_sentence_not_a_skill_list():
+    r = match(RESUME, JD_DE, explain_with="none")
+    quoted = r.explanation.split("the resume says “")[1].split("”")[0]
+    assert len(quoted.split()) >= 6 and not quoted.startswith("Python, SQL")

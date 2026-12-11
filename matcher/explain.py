@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 import os
-from .skills import display_name
+from .skills import display_name, extract_skills
 
 SYSTEM = (
     "You are a precise recruiting analyst. Explain a resume-to-job match in 3-5 sentences using ONLY the "
@@ -29,8 +29,10 @@ def template_explanation(a, score: float) -> str:
     verdict = "strong" if score >= 75 else "moderate" if score >= 50 else "weak"
     parts = [f"Overall this is a {verdict} match ({score:.0f}/100): {len(covered)} of {len(a.matches)} requirements are backed by resume evidence."]
     if covered:
-        top = max(covered, key=lambda m: m.similarity)
-        parts.append(f"Strongest evidence: for “{top.requirement}” the resume says “{top.evidence}”.")
+        # prefer real achievement sentences over bare skill lists as the headline evidence
+        prose = [m for m in covered if len(extract_skills(m.evidence)) < 6 and len(m.evidence.split()) >= 6]
+        top = max(prose or covered, key=lambda m: m.similarity + (0.2 if m.required_skills and not m.missing_skills else 0))
+        parts.append(f"Strongest evidence: for “{top.requirement}” the resume says “{top.evidence.rstrip('.')}”.")
     if a.missing_skills:
         parts.append("Skills asked for but not found in the resume: " + ", ".join(display_name(s) for s in a.missing_skills) + ".")
     elif gaps:
